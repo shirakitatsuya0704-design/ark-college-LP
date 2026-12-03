@@ -25,23 +25,6 @@
         t.src=v;s=b.getElementsByTagName(e)[0];
         s.parentNode.insertBefore(t,s)}(window, document,'script',
         'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '2056799455140381');
-        fbq('track', 'PageView');
-    </script>
-    <noscript>
-        <img height="1" width="1" style="display:none"
-        src="https://www.facebook.com/tr?id=2056799455140381&ev=PageView&noscript=1"
-        />    
-    </noscript>
-    <script>
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', '4038359666299666');
         fbq('track', 'PageView');
     </script>
@@ -715,8 +698,13 @@
                     });
                     
                     if (response.ok) {
-                        // 送信成功時にGoogleカレンダーへ強制遷移
-                        window.location.href = "https://calendar.app.google/5NdK6VZmXgfQZqFDA";
+                        // 送信成功の計測（Meta: Lead / GA4: generate_lead）。個人情報は送らない
+                        try { if (window.fbq) window.fbq('track', 'Lead', { content_name: 'free_consultation' }); } catch (_) {}
+                        try { if (window.gtag) window.gtag('event', 'generate_lead', { form_name: 'free_consultation', lang }); } catch (_) {}
+                        // 計測の送信が終わるよう、少し待ってからGoogleカレンダーへ遷移
+                        setTimeout(() => {
+                            window.location.href = "https://calendar.app.google/5NdK6VZmXgfQZqFDA";
+                        }, 600);
                     } else {
                         alert("送信に失敗しました。時間をおいて再度お試しください。");
                         setIsSubmitting(false);
@@ -2047,13 +2035,13 @@
                                     </button>
                                 </form>
 
-                                <div className="mt-10 text-center border-t border-slate-100 pt-8">
+                                {false && /* LINE資料請求は運用停止のため非表示 */ <div className="mt-10 text-center border-t border-slate-100 pt-8">
                                     <p className="text-slate-400 font-bold mb-5 text-sm uppercase tracking-widest">More Information</p>
                                     <a href="https://lin.ee/Uq7uW97" target="_blank" className="inline-flex items-center justify-center gap-2.5 w-full max-w-[400px] bg-[#06C755] hover:bg-[#05b54c] text-white font-bold py-3.5 rounded-xl shadow-md hover:shadow-lg text-base transition-all">
                                         <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 10.304c0-5.231-5.383-9.486-12-9.486s-12 4.255-12 9.486c0 4.69 4.27 8.606 10.032 9.358.39.084.92.257 1.052.59.12.302.079.774.038 1.079l-.164 1.002c-.049.303-.238 1.187 1.026.647 1.262-.54 6.816-4.015 9.303-6.873 1.706-1.896 2.713-3.837 2.713-5.803zm-16.736 3.033h-2.12c-.276 0-.5-.224-.5-.5s.224-.5.5-.5h2.12c.276 0 .5.224.5.5s-.224.5-.5.5zm0-1.833h-2.12c-.276 0-.5-.224-.5-.5s.224-.5.5-.5h2.12c.276 0 .5.224.5.5s-.224.5-.5.5zm0-1.834h-2.12c-.276 0-.5-.224-.5-.5s.224-.5.5-.5h2.12c.276 0 .5.224.5.5s-.224.5-.5.5zm11.23 3.667h-2.12c-.276 0-.5-.224-.5-.5s.224-.5.5-.5h2.12c.276 0 .5.224.5.5s-.224.5-.5.5zm0-1.833h-2.12c-.276 0-.5-.224-.5-.5s.224-.5.5-.5h2.12c.276 0 .5.224.5.5s-.224.5-.5.5zm0-1.834h-2.12c-.276 0-.5-.224-.5-.5s.224-.5.5-.5h2.12c.276 0 .5.224.5.5s-.224.5-.5.5z"/></svg>
                                         <span>{T.formLine}</span>
                                     </a>
-                                </div>
+                                </div>}
                             </div>
                         </div>
                     </section>
